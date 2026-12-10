@@ -1,0 +1,50 @@
+Задание 1:
+Product
+Laptop    0.0
+Phone     0.0
+Tablet    0.0
+Name: Price, dtype: float64
+Задание 2:
+Region
+Moscow    3
+SPb       3
+Kazan     3
+Name: count, dtype: int64
+Регион с наибольшим числом заказов: Moscow
+Задание 3:
+   OrderID Product    Price
+0      101  Laptop  50000.0
+1      102   Phone  30000.0
+2      103  Tablet  20000.0
+3      104  Laptop  50000.0
+4      105   Phone  40000.0
+5      106  Laptop  50000.0
+6      107  Tablet  20000.0
+7      108   Phone  30000.0
+8      109  Laptop  50000.0
+9      110  Tablet  40000.0
+Задание 4:
+   OrderID Product  Quantity    Price  Region
+0      101  Laptop         1  50000.0  Moscow
+8      109  Laptop         1  50000.0  Moscow
+5      106  Laptop         2  50000.0   Kazan
+3      104  Laptop         3  50000.0  Moscow
+4      105   Phone         1  40000.0     SPb
+1      102   Phone         2  30000.0     SPb
+7      108   Phone         4  30000.0     SPb
+2      103  Tablet         1  20000.0   Kazan
+6      107  Tablet         1  20000.0     NaN
+9      110  Tablet         2  40000.0   Kazan
+Задание 5:
+    OrderID  Product  Quantity    Price  Region     Category  Weight_kg
+0     101.0   Laptop       1.0  50000.0  Moscow  Electronics        2.5
+1     104.0   Laptop       3.0  50000.0  Moscow  Electronics        2.5
+2     106.0   Laptop       2.0  50000.0   Kazan  Electronics        2.5
+3     109.0   Laptop       1.0  50000.0  Moscow  Electronics        2.5
+4     102.0    Phone       2.0  30000.0     SPb  Electronics        0.2
+5     105.0    Phone       1.0  40000.0     SPb  Electronics        0.2
+6     108.0    Phone       4.0  30000.0     SPb  Electronics        0.2
+7     103.0   Tablet       1.0  20000.0   Kazan  Electronics        0.5
+8     107.0   Tablet       1.0  20000.0     NaN  Electronics        0.5
+9     110.0   Tablet       2.0  40000.0   Kazan  Electronics        0.5
+10      NaN  Monitor       NaN      NaN     NaN  Accessories        3.0

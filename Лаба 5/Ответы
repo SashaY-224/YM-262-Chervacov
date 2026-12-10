@@ -1,0 +1,74 @@
+Исходные типы данных:
+event_id               int64
+user_id                int64
+event_time    datetime64[us]
+event_type               str
+page                     str
+dtype: object
+
+<class 'pandas.DataFrame'>
+RangeIndex: 4000 entries, 0 to 3999
+Data columns (total 5 columns):
+ #   Column      Non-Null Count  Dtype
+---  ------      --------------  -----
+ 0   event_id    4000 non-null   int64
+ 1   user_id     4000 non-null   int64
+ 2   event_time  4000 non-null   datetime64[us]
+ 3   event_type  4000 non-null   str
+ 4   page        4000 non-null   str
+dtypes: datetime64[us](1), int64(2), str(2)
+memory usage: 224.5 KB
+None
+
+
+Задание 1:
+dtype_before     dtype_after  memory_before_kb  memory_after_kb  \
+event_id             int64           int32             31.25            15.62
+event_time  datetime64[us]  datetime64[us]             31.25            31.25
+event_type             str        category             61.62             3.98
+page                   str        category             68.96             4.48
+user_id              int64           int32             31.25            15.62
+
+            saving_pct
+event_id         50.00
+event_time        0.00
+event_type       93.53
+page             93.50
+user_id          50.00
+
+Всего до оптимизации: 224.5 KB
+Всего после оптимизации: 71.1 KB
+Экономия памяти: 68.3%
+
+
+Задание 2:
+value_counts() по str:      99.2 мкс
+value_counts() по category: 58.4 мкс
+Ускорение: 1.70x
+
+Строк в увеличенной таблице: 400 000
+value_counts() по str:      2439.5 мкс
+value_counts() по category: 684.1 мкс
+Ускорение: 3.57x
+
+Память (str):      21.91 MB
+Память (category): 6.87 MB
+
+
+Задание 3:
+
+1.Память. Перевод event_type и page из строк в category, а идентификаторов — в int32 сократил потребление
+памяти таблицей событий примерно на 68% (с ~225 до ~71 KB). Категориальный тип хранит каждое уникальное значение один раз,
+а в строках держит только целочисленные коды.
+
+2.Скорость. На исходных ~4 тыс. строк value_counts() по category быстрее, чем по строкам,
+примерно в 1,6 раза (~58 мкс против ~94 мкс). На увеличенной в 100 раз таблице (~400 тыс. строк) разрыв растёт до ~3,5 раз
+(~0,68 мс против ~2,4 мс): строковое сравнение и хеширование выполняются для каждого элемента, а категории агрегируются
+по целочисленным кодам.
+
+3.Масштаб. Чем больше таблица и чем меньше в столбце уникальных значений, тем сильнее выигрыш от category — и по памяти,
+и по скорости группировок/подсчётов. Для столбцов с почти уникальными значениями (например, тексты URL без повторов)
+выгоды не будет, там category только добавит накладные расходы.
+
+4.Практический вывод: типы данных стоит подбирать сразу при загрузке (dtype в read_csv / astype после чтения JSON)
+— это бесплатное ускорение всех последующих операций и снижение памяти, что особенно важно при росте объёма данных.
